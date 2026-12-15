@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-blockchain-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiBlockchain",
+  "ontologySha256": "137e0d70032d536049c227fc6ea1190f73a9efda3fb0ec870c6c7ea708b8f312",
+  "ontologyMetadataSha256": "9814257f501b9ab0ede494a8a8d637e0052905b13bfbf17ac356e17ad613833f",
+  "sdkTreeSha256": "fe424b100caac364562818643a8484083e76b0d2bd83e85b0a5e1aaa752eae11",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "56bf3cffa39d704993621d346c7d8319f627aff8cf2b2198b822d20ba1c6a69b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1c7cd9ee9700f611ce42e101cf951ec5c0b20669bd6b6cb9b0924fff060c5aca"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "677ee0c6a2e28af66acf694b5ac57882337fd6c6c3d67b2766a53390e08e3861"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceRecord.ts",
+      "sha256": "62bb2422af747cce54cb109062f54797c3f5eeff268fbd874284853e698e5109"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateContractStandard.ts",
+      "sha256": "e8bf17ffd193ff9c0fb3d086c113f933673af21ee9f7004ae87862610cfb7089"
+    },
+    {
+      "path": "sdk/ontology/actions/recordProtocolAudit.ts",
+      "sha256": "7d052a98ac42f10ccef23e052314cf541bff89ce2a918afffc2abfd0d430701f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerChainNetwork.ts",
+      "sha256": "f28a30e50929573b24bf0959207237e4b7713759ec0066d5269214874258b891"
+    },
+    {
+      "path": "sdk/ontology/actions/updateConsensusRule.ts",
+      "sha256": "a7ef211f7649456d3b63c153806e7622b483ea3ffcb7010baee02720cd8d543c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ef1c10d0b5dfcf00e52cf286b15390f256b5ada0ee6f0df2674edac017bb1af2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0fac081a57e27d04194a3219a504005573ccb11f34b7275083a232c537c0c584"
+    },
+    {
+      "path": "sdk/ontology/objects/BridgeConnection.ts",
+      "sha256": "dad6c30a7c53b21844ec50004e8cc44236b60f8db3844038be097263fa8ab143"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainNetwork.ts",
+      "sha256": "568ca30ebb342ccf3005adfad711323990e5bc59e3deb2e2a2b1f29751744ee7"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsensusRule.ts",
+      "sha256": "90c332f633af14f7e5d934d33fee9d55794850f3c998d4a1291b0080c4605638"
+    },
+    {
+      "path": "sdk/ontology/objects/ContractStandard.ts",
+      "sha256": "b2939d5b7de39c10197fe7310839c6103d0f64ecc6ff06abeccd15f82c2e4ed8"
+    },
+    {
+      "path": "sdk/ontology/objects/DeFiProtocol.ts",
+      "sha256": "f0a3542fec06cd7be7814acdbb2514b0ddfef6f7708b3dd432f849e35b685a7f"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceRecord.ts",
+      "sha256": "42565387bdbbc7c24128876535ad803d03f684987214d9537d3abb180fd18895"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
