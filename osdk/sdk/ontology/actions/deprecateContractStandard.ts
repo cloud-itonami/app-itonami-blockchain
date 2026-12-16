@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateContractStandard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deprecationTimestamp: {
+      displayName: 'DeprecationTimestamp';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,26 +53,32 @@ export namespace deprecateContractStandard {
       nullable: false;
       type: 'string';
     };
-    implementationCount: {
-      displayName: 'ImplementationCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     isDeprecated: {
       displayName: 'IsDeprecated';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    proposalDate: {
-      displayName: 'ProposalDate';
+    maturityStatus: {
+      displayName: 'MaturityStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    specVersion: {
-      displayName: 'SpecVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specificationUrl: {
+      displayName: 'SpecificationUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,7 +107,11 @@ export namespace deprecateContractStandard {
    * Marks a contract standard as deprecated and records the deprecation timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deprecationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,13 +121,15 @@ export namespace deprecateContractStandard {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly implementationCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isDeprecated: ActionParam.PrimitiveType<'boolean'>;
+    readonly maturityStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specificationUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly standardId: ActionParam.PrimitiveType<'string'>;
 
@@ -138,15 +162,18 @@ export namespace deprecateContractStandard {
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deprecationTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [implementationCount]
- * @param {ActionParam.PrimitiveType<"boolean">} isDeprecated
- * @param {ActionParam.PrimitiveType<"timestamp">} [proposalDate]
- * @param {ActionParam.PrimitiveType<"string">} specVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
+ * @param {ActionParam.PrimitiveType<"string">} maturityStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specificationUrl
  * @param {ActionParam.PrimitiveType<"string">} standardId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest

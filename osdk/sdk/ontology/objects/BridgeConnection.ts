@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeFiProtocol } from './DeFiProtocol.js';
 import type { ChainNetwork } from './ChainNetwork.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,21 +18,24 @@ import type {
 export namespace BridgeConnection {
   export type PropertyKeys =
     | 'bridgeName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'securityModel'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceChainId'
     | 'targetChainId'
+    | 'trustModel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedProtocol: $SingleLinkAccessor<DeFiProtocol>;
-    readonly targetNetworks: ChainNetwork.ObjectSet;
+    readonly sourceBridges: ChainNetwork.ObjectSet;
+    readonly targetBridges: ChainNetwork.ObjectSet;
   }
 
   export interface Props {
@@ -43,6 +45,12 @@ export namespace BridgeConnection {
      *   display name: 'BridgeName'
      */
     readonly bridgeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +84,21 @@ export namespace BridgeConnection {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'IsActive'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SecurityModel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly securityModel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +111,12 @@ export namespace BridgeConnection {
      *   display name: 'TargetChainId'
      */
     readonly targetChainId: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrustModel'
+     */
+    readonly trustModel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +159,7 @@ export interface BridgeConnection extends $ObjectTypeDefinition {
     strictProps: BridgeConnection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BridgeConnection';
-    description: 'A cross-chain bridge entry cataloguing interoperability pathways between distinct blockchain networks.';
+    description: 'A cross-chain bridge connection linking two chain networks, catalogued with its trust model and operational status.';
     displayName: 'Bridge Connection';
     icon: {
       type: 'blueprint';
@@ -148,14 +168,14 @@ export interface BridgeConnection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedProtocol: $ObjectMetadata.Link<DeFiProtocol, false>;
-      targetNetworks: $ObjectMetadata.Link<ChainNetwork, true>;
+      sourceBridges: $ObjectMetadata.Link<ChainNetwork, true>;
+      targetBridges: $ObjectMetadata.Link<ChainNetwork, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +187,12 @@ export interface BridgeConnection extends $ObjectTypeDefinition {
        *   display name: 'BridgeName'
        */
       bridgeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +226,21 @@ export interface BridgeConnection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'IsActive'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SecurityModel'
+       *   display name: 'OntologyVerificationState'
        */
-      securityModel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +253,12 @@ export interface BridgeConnection extends $ObjectTypeDefinition {
        *   display name: 'TargetChainId'
        */
       targetChainId: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrustModel'
+       */
+      trustModel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

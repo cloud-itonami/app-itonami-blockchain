@@ -16,7 +16,9 @@ export {
   ConsensusRule,
   ContractStandard,
   DeFiProtocol,
+  RepositoryAnchor,
   GovernanceRecord,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

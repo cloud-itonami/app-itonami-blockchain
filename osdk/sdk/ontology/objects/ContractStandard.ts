@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChainNetwork } from './ChainNetwork.js';
+import type { DeFiProtocol } from './DeFiProtocol.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace ContractStandard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deprecationTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'implementationCount'
     | 'isDeprecated'
-    | 'proposalDate'
-    | 'specVersion'
+    | 'maturityStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specificationUrl'
     | 'standardId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostNetwork: $SingleLinkAccessor<ChainNetwork>;
+    readonly adoptingProtocol: $SingleLinkAccessor<DeFiProtocol>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeprecationTimestamp'
+     */
+    readonly deprecationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +83,33 @@ export namespace ContractStandard {
     /**
      *   property status: active
      *
-     *   display name: 'ImplementationCount'
-     */
-    readonly implementationCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsDeprecated'
      */
     readonly isDeprecated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalDate'
+     *   display name: 'MaturityStatus'
      */
-    readonly proposalDate: $PropType['timestamp'] | undefined;
+    readonly maturityStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly specVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecificationUrl'
+     */
+    readonly specificationUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ContractStandard extends $ObjectTypeDefinition {
     strictProps: ContractStandard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContractStandard';
-    description: 'A registered smart-contract standard or token specification (e.g., ERC-20, BEP-20) catalogued for interoperability tracking.';
+    description: 'A registered smart-contract standard such as ERC-20, BEP-20, or a custom token interface, catalogued with its maturity status.';
     displayName: 'Contract Standard';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ContractStandard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostNetwork: $ObjectMetadata.Link<ChainNetwork, false>;
+      adoptingProtocol: $ObjectMetadata.Link<DeFiProtocol, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface ContractStandard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeprecationTimestamp'
+       */
+      deprecationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +224,33 @@ export interface ContractStandard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImplementationCount'
-       */
-      implementationCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsDeprecated'
        */
       isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalDate'
+       *   display name: 'MaturityStatus'
        */
-      proposalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      maturityStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecificationUrl'
+       */
+      specificationUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-governance-record": {
       "apiName": "approve-governance-record",
-      "description": "Approves a pending governance record, setting its decision status and recording the effective date.",
+      "description": "Approves a pending governance decision, setting the approval flag and recording the approver identity.",
       "displayName": "Approve Governance Record",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "approverId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApproverId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,22 +38,22 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectiveDate": {
+        "decisionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EffectiveDate",
-          "required": false,
+          "displayName": "DecisionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "decisionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionType",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -118,22 +136,31 @@
             }
           }
         },
-        "pdsRecordUri": {
+        "isApproved": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "PdsRecordUri",
+          "displayName": "IsApproved",
           "required": false,
           "typeClasses": []
         },
-        "proposalTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalTitle",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "voteCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VoteCount",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.approve-governance-record",
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -185,6 +212,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deprecationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeprecationTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -267,39 +303,48 @@
             }
           }
         },
-        "implementationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ImplementationCount",
-          "required": false,
-          "typeClasses": []
-        },
         "isDeprecated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsDeprecated",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposalDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProposalDate",
           "required": false,
           "typeClasses": []
         },
-        "specVersion": {
+        "maturityStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpecVersion",
+          "displayName": "MaturityStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specificationUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecificationUrl",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "record-protocol-audit": {
       "apiName": "record-protocol-audit",
-      "description": "Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.",
+      "description": "Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.",
       "displayName": "Record Protocol Audit",
       "operations": [
         {
@@ -352,6 +397,15 @@
           "description": "",
           "displayName": "AuditScore",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -452,12 +506,21 @@
           "required": false,
           "typeClasses": []
         },
-        "lastAuditDate": {
+        "lastAuditTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAuditDate",
+          "displayName": "LastAuditTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -468,6 +531,15 @@
           "description": "",
           "displayName": "ProtocolName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalValueLocked": {
@@ -503,7 +575,7 @@
     },
     "register-chain-network": {
       "apiName": "register-chain-network",
-      "description": "Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.",
+      "description": "Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.",
       "displayName": "Register Chain Network",
       "operations": [
         {
@@ -512,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chainId": {
           "dataType": {
             "type": "integer"
@@ -581,16 +662,7 @@
           },
           "description": "",
           "displayName": "GenesisTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceModel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceModel",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -628,13 +700,13 @@
             }
           }
         },
-        "isMainnet": {
+        "isTestnet": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMainnet",
-          "required": true,
+          "displayName": "IsTestnet",
+          "required": false,
           "typeClasses": []
         },
         "networkName": {
@@ -644,6 +716,24 @@
           "description": "",
           "displayName": "NetworkName",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +760,7 @@
     },
     "update-consensus-rule": {
       "apiName": "update-consensus-rule",
-      "description": "Updates the finality depth, validator count, or finality status of an existing consensus rule record.",
+      "description": "Modifies the finality depth, validator count, or BFT classification of an existing consensus rule.",
       "displayName": "Update Consensus Rule",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,13 +876,13 @@
             }
           }
         },
-        "isFinal": {
+        "isBftBased": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFinal",
-          "required": true,
+          "displayName": "IsBftBased",
+          "required": false,
           "typeClasses": []
         },
         "lastUpdated": {
@@ -792,6 +891,24 @@
           },
           "description": "",
           "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -828,7 +945,7 @@
           },
           "description": "",
           "displayName": "ValidatorCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         }
       },
@@ -838,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-blockchain under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BridgeConnection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,19 +1066,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedProtocol",
-          "cardinality": "ONE",
-          "displayName": "supportedProtocol",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DeFiProtocol.protocol-bridge-connections.BridgeConnection",
-          "objectTypeApiName": "DeFiProtocol",
+          "apiName": "sourceBridges",
+          "cardinality": "MANY",
+          "displayName": "sourceBridges",
+          "linkTypeRid": "ri.BridgeConnection.bridge-source-network.ChainNetwork",
+          "objectTypeApiName": "ChainNetwork",
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetNetworks",
+          "apiName": "targetBridges",
           "cardinality": "MANY",
-          "displayName": "targetNetworks",
-          "linkTypeRid": "ri.BridgeConnection.bridge-target-networks.ChainNetwork",
+          "displayName": "targetBridges",
+          "linkTypeRid": "ri.BridgeConnection.bridge-target-network.ChainNetwork",
           "objectTypeApiName": "ChainNetwork",
           "status": "ACTIVE"
         }
@@ -978,7 +1086,7 @@
         "aliases": [],
         "apiName": "BridgeConnection",
         "datasources": [],
-        "description": "A cross-chain bridge entry cataloguing interoperability pathways between distinct blockchain networks.",
+        "description": "A cross-chain bridge connection linking two chain networks, catalogued with its trust model and operational status.",
         "displayName": "Bridge Connection",
         "icon": {
           "color": "#2D72D2",
@@ -994,6 +1102,18 @@
             },
             "displayName": "BridgeName",
             "rid": "ri.BridgeConnection.bridgeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BridgeConnection.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1060,24 +1180,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.BridgeConnection.isOperational",
+            "displayName": "IsActive",
+            "rid": "ri.BridgeConnection.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "securityModel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SecurityModel",
-            "rid": "ri.BridgeConnection.securityModel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BridgeConnection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BridgeConnection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1102,6 +1234,18 @@
             },
             "displayName": "TargetChainId",
             "rid": "ri.BridgeConnection.targetChainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trustModel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrustModel",
+            "rid": "ri.BridgeConnection.trustModel",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1286,7 @@
     "ChainNetwork": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1159,29 +1303,48 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "contractStandards",
-          "cardinality": "MANY",
-          "displayName": "contractStandards",
-          "linkTypeRid": "ri.ChainNetwork.network-contract-standards.ContractStandard",
-          "objectTypeApiName": "ContractStandard",
+          "apiName": "bridgeConnection",
+          "cardinality": "ONE",
+          "displayName": "bridgeConnection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BridgeConnection.bridge-source-network.ChainNetwork",
+          "objectTypeApiName": "BridgeConnection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingRecord",
+          "apiName": "bridgeConnectionRef4",
           "cardinality": "ONE",
-          "displayName": "governingRecord",
+          "displayName": "bridgeConnectionRef4",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceRecord.governance-network-records.ChainNetwork",
+          "linkTypeRid": "ri.BridgeConnection.bridge-target-network.ChainNetwork",
+          "objectTypeApiName": "BridgeConnection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governedNetwork",
+          "cardinality": "ONE",
+          "displayName": "governedNetwork",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernanceRecord.governance-target-object.ChainNetwork",
           "objectTypeApiName": "GovernanceRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "originatingBridge",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "originatingBridge",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BridgeConnection.bridge-target-networks.ChainNetwork",
-          "objectTypeApiName": "BridgeConnection",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.blockchain-registry-to-repository-anchor.ChainNetwork",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.blockchain-registry-to-canonical-parent.ChainNetwork",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1189,7 +1352,7 @@
         "aliases": [],
         "apiName": "ChainNetwork",
         "datasources": [],
-        "description": "A registered blockchain network entry in the governance catalogue, representing a distinct distributed ledger with its own consensus and governance model.",
+        "description": "A registered blockchain network entry in the governance catalogue, representing a consensus layer such as Ethereum, Bitcoin, or a custom L2.",
         "displayName": "Chain Network",
         "icon": {
           "color": "#2D72D2",
@@ -1199,6 +1362,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainNetwork.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chainId": {
             "dataType": {
               "type": "integer"
@@ -1271,18 +1446,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceModel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceModel",
-            "rid": "ri.ChainNetwork.governanceModel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1295,12 +1458,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMainnet": {
+          "isTestnet": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMainnet",
-            "rid": "ri.ChainNetwork.isMainnet",
+            "displayName": "IsTestnet",
+            "rid": "ri.ChainNetwork.isTestnet",
             "status": {
               "type": "active"
             },
@@ -1313,6 +1476,30 @@
             },
             "displayName": "NetworkName",
             "rid": "ri.ChainNetwork.networkName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainNetwork.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainNetwork.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1353,7 +1540,7 @@
     "ConsensusRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,7 +1562,7 @@
         "aliases": [],
         "apiName": "ConsensusRule",
         "datasources": [],
-        "description": "A documented consensus mechanism or rule adopted by a chain network, including finality guarantees and validator requirements.",
+        "description": "A governance rule defining how consensus is achieved on a chain network, including finality guarantees and validator requirements.",
         "displayName": "Consensus Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1385,6 +1572,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsensusRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1457,12 +1656,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinal": {
+          "isBftBased": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFinal",
-            "rid": "ri.ConsensusRule.isFinal",
+            "displayName": "IsBftBased",
+            "rid": "ri.ConsensusRule.isBftBased",
             "status": {
               "type": "active"
             },
@@ -1475,6 +1674,30 @@
             },
             "displayName": "LastUpdated",
             "rid": "ri.ConsensusRule.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsensusRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsensusRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1762,7 @@
     "ContractStandard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,12 +1771,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostNetwork",
+          "apiName": "adoptingProtocol",
           "cardinality": "ONE",
-          "displayName": "hostNetwork",
+          "displayName": "adoptingProtocol",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainNetwork.network-contract-standards.ContractStandard",
-          "objectTypeApiName": "ChainNetwork",
+          "linkTypeRid": "ri.DeFiProtocol.protocol-contract-standards.ContractStandard",
+          "objectTypeApiName": "DeFiProtocol",
           "status": "ACTIVE"
         }
       ],
@@ -1561,7 +1784,7 @@
         "aliases": [],
         "apiName": "ContractStandard",
         "datasources": [],
-        "description": "A registered smart-contract standard or token specification (e.g., ERC-20, BEP-20) catalogued for interoperability tracking.",
+        "description": "A registered smart-contract standard such as ERC-20, BEP-20, or a custom token interface, catalogued with its maturity status.",
         "displayName": "Contract Standard",
         "icon": {
           "color": "#2D72D2",
@@ -1571,12 +1794,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContractStandard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ContractStandard.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deprecationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeprecationTimestamp",
+            "rid": "ri.ContractStandard.deprecationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1631,18 +1878,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "implementationCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ImplementationCount",
-            "rid": "ri.ContractStandard.implementationCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isDeprecated": {
             "dataType": {
               "type": "boolean"
@@ -1655,24 +1890,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalDate": {
+          "maturityStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProposalDate",
-            "rid": "ri.ContractStandard.proposalDate",
+            "displayName": "MaturityStatus",
+            "rid": "ri.ContractStandard.maturityStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpecVersion",
-            "rid": "ri.ContractStandard.specVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContractStandard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContractStandard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specificationUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecificationUrl",
+            "rid": "ri.ContractStandard.specificationUrl",
             "status": {
               "type": "active"
             },
@@ -1725,7 +1984,7 @@
     "DeFiProtocol": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1734,11 +1993,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "bridgeConnections",
+          "apiName": "contractStandards",
           "cardinality": "MANY",
-          "displayName": "bridgeConnections",
-          "linkTypeRid": "ri.DeFiProtocol.protocol-bridge-connections.BridgeConnection",
-          "objectTypeApiName": "BridgeConnection",
+          "displayName": "contractStandards",
+          "linkTypeRid": "ri.DeFiProtocol.protocol-contract-standards.ContractStandard",
+          "objectTypeApiName": "ContractStandard",
           "status": "ACTIVE"
         }
       ],
@@ -1746,7 +2005,7 @@
         "aliases": [],
         "apiName": "DeFiProtocol",
         "datasources": [],
-        "description": "A decentralized finance protocol entry in the registry, tracking governance status, audit history, and protocol composition.",
+        "description": "A decentralized finance protocol registered in the catalogue, tracking its deployment status, TVL classification, and audit history.",
         "displayName": "DeFi Protocol",
         "icon": {
           "color": "#2D72D2",
@@ -1762,6 +2021,18 @@
             },
             "displayName": "AuditScore",
             "rid": "ri.DeFiProtocol.auditScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeFiProtocol.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1840,12 +2111,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAuditDate": {
+          "lastAuditTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAuditDate",
-            "rid": "ri.DeFiProtocol.lastAuditDate",
+            "displayName": "LastAuditTimestamp",
+            "rid": "ri.DeFiProtocol.lastAuditTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeFiProtocol.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1858,6 +2141,18 @@
             },
             "displayName": "ProtocolName",
             "rid": "ri.DeFiProtocol.protocolName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeFiProtocol.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1910,7 +2205,7 @@
     "GovernanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,10 +2214,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedNetworks",
+          "apiName": "governanceRecords",
           "cardinality": "MANY",
-          "displayName": "governedNetworks",
-          "linkTypeRid": "ri.GovernanceRecord.governance-network-records.ChainNetwork",
+          "displayName": "governanceRecords",
+          "linkTypeRid": "ri.GovernanceRecord.governance-target-object.ChainNetwork",
           "objectTypeApiName": "ChainNetwork",
           "status": "ACTIVE"
         }
@@ -1931,7 +2226,7 @@
         "aliases": [],
         "apiName": "GovernanceRecord",
         "datasources": [],
-        "description": "An AT Protocol PDS record capturing a governance decision, proposal, or amendment affecting the blockchain registry entries.",
+        "description": "An immutable governance decision record — approvals, deprecations, and audit entries — that governs changes to registry objects.",
         "displayName": "Governance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2236,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approverId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApproverId",
+            "rid": "ri.GovernanceRecord.approverId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernanceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1953,24 +2272,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionStatus": {
+          "decisionTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DecisionStatus",
-            "rid": "ri.GovernanceRecord.decisionStatus",
+            "displayName": "DecisionTimestamp",
+            "rid": "ri.GovernanceRecord.decisionTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "effectiveDate": {
+          "decisionType": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EffectiveDate",
-            "rid": "ri.GovernanceRecord.effectiveDate",
+            "displayName": "DecisionType",
+            "rid": "ri.GovernanceRecord.decisionType",
             "status": {
               "type": "active"
             },
@@ -2025,24 +2344,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pdsRecordUri": {
+          "isApproved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PdsRecordUri",
-            "rid": "ri.GovernanceRecord.pdsRecordUri",
+            "displayName": "IsApproved",
+            "rid": "ri.GovernanceRecord.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalTitle",
-            "rid": "ri.GovernanceRecord.proposalTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2072,18 +2403,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "voteCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VoteCount",
-            "rid": "ri.GovernanceRecord.voteCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GovernanceRecord",
@@ -2091,54 +2410,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "blockchainRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "blockchainRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.blockchain-registry-to-repository-anchor.ChainNetwork",
+          "objectTypeApiName": "ChainNetwork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "blockchainRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "blockchainRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.blockchain-registry-to-canonical-parent.ChainNetwork",
+          "objectTypeApiName": "ChainNetwork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiBlockchain",
-    "description": "A governance-authority catalogue of blockchain networks, consensus rules, contract standards, DeFi protocols, and bridges stored as AT Protocol PDS records.",
-    "displayName": "Blockchain Governance Authority Catalogue",
+    "description": "A governance-authority catalogue of blockchain networks, consensus rules, contract standards, DeFi protocols, and bridges — a registry about blockchains that records what chains have agreed to, withou",
+    "displayName": "Blockchain Governance Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-blockchain-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
