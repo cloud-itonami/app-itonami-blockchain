@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BridgeConnection } from './BridgeConnection.js';
+import type { ContractStandard } from './ContractStandard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace DeFiProtocol {
   export type PropertyKeys =
     | 'auditScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAudited'
-    | 'lastAuditDate'
+    | 'lastAuditTimestamp'
+    | 'ontologyVerificationState'
     | 'protocolName'
+    | 'repositoryAnchorId'
     | 'totalValueLocked'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bridgeConnections: BridgeConnection.ObjectSet;
+    readonly contractStandards: ContractStandard.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +44,12 @@ export namespace DeFiProtocol {
      *   display name: 'AuditScore'
      */
     readonly auditScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,27 @@ export namespace DeFiProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditDate'
+     *   display name: 'LastAuditTimestamp'
      */
-    readonly lastAuditDate: $PropType['timestamp'] | undefined;
+    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProtocolName'
      */
     readonly protocolName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DeFiProtocol extends $ObjectTypeDefinition {
     strictProps: DeFiProtocol.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeFiProtocol';
-    description: 'A decentralized finance protocol entry in the registry, tracking governance status, audit history, and protocol composition.';
+    description: 'A decentralized finance protocol registered in the catalogue, tracking its deployment status, TVL classification, and audit history.';
     displayName: 'DeFi Protocol';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface DeFiProtocol extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bridgeConnections: $ObjectMetadata.Link<BridgeConnection, true>;
+      contractStandards: $ObjectMetadata.Link<ContractStandard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +185,12 @@ export interface DeFiProtocol extends $ObjectTypeDefinition {
        *   display name: 'AuditScore'
        */
       auditScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,27 @@ export interface DeFiProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditDate'
+       *   display name: 'LastAuditTimestamp'
        */
-      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProtocolName'
        */
       protocolName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

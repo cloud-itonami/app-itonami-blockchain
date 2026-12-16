@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConsensusRule } from './ConsensusRule.js';
-import type { ContractStandard } from './ContractStandard.js';
-import type { GovernanceRecord } from './GovernanceRecord.js';
 import type { BridgeConnection } from './BridgeConnection.js';
+import type { GovernanceRecord } from './GovernanceRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +21,37 @@ import type {
 
 export namespace ChainNetwork {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chainId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'genesisTimestamp'
-    | 'governanceModel'
     | 'governanceStatus'
-    | 'isMainnet'
+    | 'isTestnet'
     | 'networkName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly bridgeConnection: $SingleLinkAccessor<BridgeConnection>;
+    readonly bridgeConnectionRef4: $SingleLinkAccessor<BridgeConnection>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly consensusRules: ConsensusRule.ObjectSet;
-    readonly contractStandards: ContractStandard.ObjectSet;
-    readonly governingRecord: $SingleLinkAccessor<GovernanceRecord>;
-    readonly originatingBridge: $SingleLinkAccessor<BridgeConnection>;
+    readonly governedNetwork: $SingleLinkAccessor<GovernanceRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +91,33 @@ export namespace ChainNetwork {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceModel'
-     */
-    readonly governanceModel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsMainnet'
+     *   display name: 'IsTestnet'
      */
-    readonly isMainnet: $PropType['boolean'] | undefined;
+    readonly isTestnet: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'NetworkName'
      */
     readonly networkName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +160,7 @@ export interface ChainNetwork extends $ObjectTypeDefinition {
     strictProps: ChainNetwork.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChainNetwork';
-    description: 'A registered blockchain network entry in the governance catalogue, representing a distinct distributed ledger with its own consensus and governance model.';
+    description: 'A registered blockchain network entry in the governance catalogue, representing a consensus layer such as Ethereum, Bitcoin, or a custom L2.';
     displayName: 'Chain Network';
     icon: {
       type: 'blueprint';
@@ -152,21 +169,29 @@ export interface ChainNetwork extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      bridgeConnection: $ObjectMetadata.Link<BridgeConnection, false>;
+      bridgeConnectionRef4: $ObjectMetadata.Link<BridgeConnection, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       consensusRules: $ObjectMetadata.Link<ConsensusRule, true>;
-      contractStandards: $ObjectMetadata.Link<ContractStandard, true>;
-      governingRecord: $ObjectMetadata.Link<GovernanceRecord, false>;
-      originatingBridge: $ObjectMetadata.Link<BridgeConnection, false>;
+      governedNetwork: $ObjectMetadata.Link<GovernanceRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +231,33 @@ export interface ChainNetwork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceModel'
-       */
-      governanceModel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsMainnet'
+       *   display name: 'IsTestnet'
        */
-      isMainnet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isTestnet: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'NetworkName'
        */
       networkName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-blockchain under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objChainNetwork = defineObject({
   apiName: "ChainNetwork",
   displayName: "Chain Network",
   pluralDisplayName: "Chain Networks",
-  description: "A registered blockchain network entry in the governance catalogue, representing a distinct distributed ledger with its own consensus and governance model.",
+  description: "A registered blockchain network entry in the governance catalogue, representing a consensus layer such as Ethereum, Bitcoin, or a custom L2.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,15 @@ export const objChainNetwork = defineObject({
     entityId: str(),
     networkName: str(),
     chainId: int(),
-    isMainnet: bool(),
     genesisTimestamp: ts(),
-    governanceModel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isTestnet: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +154,7 @@ export const objConsensusRule = defineObject({
   apiName: "ConsensusRule",
   displayName: "Consensus Rule",
   pluralDisplayName: "Consensus Rules",
-  description: "A documented consensus mechanism or rule adopted by a chain network, including finality guarantees and validator requirements.",
+  description: "A governance rule defining how consensus is achieved on a chain network, including finality guarantees and validator requirements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,13 +162,16 @@ export const objConsensusRule = defineObject({
     entityId: str(),
     ruleName: str(),
     finalityDepth: int(),
-    isFinal: bool(),
     validatorCount: int(),
+    isBftBased: bool(),
     lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +181,24 @@ export const objContractStandard = defineObject({
   apiName: "ContractStandard",
   displayName: "Contract Standard",
   pluralDisplayName: "Contract Standards",
-  description: "A registered smart-contract standard or token specification (e.g., ERC-20, BEP-20) catalogued for interoperability tracking.",
+  description: "A registered smart-contract standard such as ERC-20, BEP-20, or a custom token interface, catalogued with its maturity status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     standardId: str(),
-    specVersion: str(),
+    maturityStatus: str(),
+    specificationUrl: str(),
     isDeprecated: bool(),
-    proposalDate: ts(),
-    implementationCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deprecationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +208,7 @@ export const objDeFiProtocol = defineObject({
   apiName: "DeFiProtocol",
   displayName: "DeFi Protocol",
   pluralDisplayName: "DeFi Protocols",
-  description: "A decentralized finance protocol entry in the registry, tracking governance status, audit history, and protocol composition.",
+  description: "A decentralized finance protocol registered in the catalogue, tracking its deployment status, TVL classification, and audit history.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -166,11 +218,14 @@ export const objDeFiProtocol = defineObject({
     totalValueLocked: dbl(),
     auditScore: dbl(),
     isAudited: bool(),
-    lastAuditDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastAuditTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,7 +235,7 @@ export const objBridgeConnection = defineObject({
   apiName: "BridgeConnection",
   displayName: "Bridge Connection",
   pluralDisplayName: "Bridge Connections",
-  description: "A cross-chain bridge entry cataloguing interoperability pathways between distinct blockchain networks.",
+  description: "A cross-chain bridge connection linking two chain networks, catalogued with its trust model and operational status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -189,12 +244,15 @@ export const objBridgeConnection = defineObject({
     bridgeName: str(),
     sourceChainId: int(),
     targetChainId: int(),
-    isOperational: bool(),
-    securityModel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    trustModel: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +262,23 @@ export const objGovernanceRecord = defineObject({
   apiName: "GovernanceRecord",
   displayName: "Governance Record",
   pluralDisplayName: "Governance Records",
-  description: "An AT Protocol PDS record capturing a governance decision, proposal, or amendment affecting the blockchain registry entries.",
+  description: "An immutable governance decision record — approvals, deprecations, and audit entries — that governs changes to registry objects.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    proposalTitle: str(),
-    decisionStatus: str(),
-    voteCount: int(),
-    effectiveDate: ts(),
-    pdsRecordUri: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    decisionType: str(),
+    approverId: str(),
+    decisionTimestamp: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -247,10 +307,10 @@ export const linkNetworkConsensusRules = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkNetworkContractStandards = defineLink({
-  apiName: "networkContractStandards",
+export const linkProtocolContractStandards = defineLink({
+  apiName: "protocolContractStandards",
   one: {
-    object: objChainNetwork,
+    object: objDeFiProtocol,
     metadata: {
       apiName: "contractStandards",
       displayName: "contractStandards",
@@ -261,95 +321,141 @@ export const linkNetworkContractStandards = defineLink({
   toMany: {
     object: objContractStandard,
     metadata: {
-      apiName: "hostNetwork",
-      displayName: "hostNetwork",
-      pluralDisplayName: "hostNetwork",
+      apiName: "adoptingProtocol",
+      displayName: "adoptingProtocol",
+      pluralDisplayName: "adoptingProtocol",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProtocolBridgeConnections = defineLink({
-  apiName: "protocolBridgeConnections",
+export const linkBridgeSourceNetwork = defineLink({
+  apiName: "bridgeSourceNetwork",
   one: {
-    object: objDeFiProtocol,
+    object: objBridgeConnection,
     metadata: {
-      apiName: "bridgeConnections",
-      displayName: "bridgeConnections",
-      pluralDisplayName: "bridgeConnections",
+      apiName: "sourceBridges",
+      displayName: "sourceBridges",
+      pluralDisplayName: "sourceBridges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBridgeConnection,
+    object: objChainNetwork,
     metadata: {
-      apiName: "supportedProtocol",
-      displayName: "supportedProtocol",
-      pluralDisplayName: "supportedProtocol",
+      apiName: "bridgeConnection",
+      displayName: "bridgeConnection",
+      pluralDisplayName: "bridgeConnection",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGovernanceNetworkRecords = defineLink({
-  apiName: "governanceNetworkRecords",
+export const linkBridgeTargetNetwork = defineLink({
+  apiName: "bridgeTargetNetwork",
+  one: {
+    object: objBridgeConnection,
+    metadata: {
+      apiName: "targetBridges",
+      displayName: "targetBridges",
+      pluralDisplayName: "targetBridges",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChainNetwork,
+    metadata: {
+      apiName: "bridgeConnectionRef4",
+      displayName: "bridgeConnectionRef4",
+      pluralDisplayName: "bridgeConnectionRef4",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGovernanceTargetObject = defineLink({
+  apiName: "governanceTargetObject",
   one: {
     object: objGovernanceRecord,
     metadata: {
-      apiName: "governedNetworks",
-      displayName: "governedNetworks",
-      pluralDisplayName: "governedNetworks",
+      apiName: "governanceRecords",
+      displayName: "governanceRecords",
+      pluralDisplayName: "governanceRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objChainNetwork,
     metadata: {
-      apiName: "governingRecord",
-      displayName: "governingRecord",
-      pluralDisplayName: "governingRecord",
+      apiName: "governedNetwork",
+      displayName: "governedNetwork",
+      pluralDisplayName: "governedNetwork",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBridgeTargetNetworks = defineLink({
-  apiName: "bridgeTargetNetworks",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "blockchainRegistryToRepositoryAnchor",
   one: {
-    object: objBridgeConnection,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "targetNetworks",
-      displayName: "targetNetworks",
-      pluralDisplayName: "targetNetworks",
+      apiName: "blockchainRegistryGovernedRecords",
+      displayName: "blockchainRegistryGovernedRecords",
+      pluralDisplayName: "blockchainRegistryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objChainNetwork,
     metadata: {
-      apiName: "originatingBridge",
-      displayName: "originatingBridge",
-      pluralDisplayName: "originatingBridge",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "blockchainRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "blockchainRegistryDomainItems",
+      displayName: "blockchainRegistryDomainItems",
+      pluralDisplayName: "blockchainRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChainNetwork,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterChainNetwork = defineCreateObjectAction({
   objectType: objChainNetwork,
   apiName: "register-chain-network",
   displayName: "Register Chain Network",
-  description: "Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.",
+  description: "Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     networkName: reqStr(),
     chainId: reqInt(),
-    isMainnet: reqBool(),
+    genesisTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +468,13 @@ export const actionUpdateConsensusRule = defineCreateObjectAction({
   objectType: objConsensusRule,
   apiName: "update-consensus-rule",
   displayName: "Update Consensus Rule",
-  description: "Updates the finality depth, validator count, or finality status of an existing consensus rule record.",
+  description: "Modifies the finality depth, validator count, or BFT classification of an existing consensus rule.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     ruleName: reqStr(),
     finalityDepth: reqInt(),
-    isFinal: reqBool(),
+    validatorCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,8 +492,8 @@ export const actionDeprecateContractStandard = defineCreateObjectAction({
   parameterConfiguration: {
     entityId: reqStr(),
     standardId: reqStr(),
-    specVersion: reqStr(),
-    isDeprecated: reqBool(),
+    maturityStatus: reqStr(),
+    specificationUrl: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,7 +506,7 @@ export const actionRecordProtocolAudit = defineCreateObjectAction({
   objectType: objDeFiProtocol,
   apiName: "record-protocol-audit",
   displayName: "Record Protocol Audit",
-  description: "Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.",
+  description: "Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -419,13 +525,13 @@ export const actionApproveGovernanceRecord = defineCreateObjectAction({
   objectType: objGovernanceRecord,
   apiName: "approve-governance-record",
   displayName: "Approve Governance Record",
-  description: "Approves a pending governance record, setting its decision status and recording the effective date.",
+  description: "Approves a pending governance decision, setting the approval flag and recording the approver identity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    proposalTitle: reqStr(),
-    decisionStatus: reqStr(),
-    voteCount: reqInt(),
+    decisionType: reqStr(),
+    approverId: reqStr(),
+    decisionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,14 +17,17 @@ import type {
 
 export namespace ConsensusRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'finalityDepth'
     | 'governanceStatus'
-    | 'isFinal'
+    | 'isBftBased'
     | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleName'
     | 'updatedAt'
     | 'validationDigest'
@@ -35,6 +38,12 @@ export namespace ConsensusRule {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,27 @@ export namespace ConsensusRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinal'
+     *   display name: 'IsBftBased'
      */
-    readonly isFinal: $PropType['boolean'] | undefined;
+    readonly isBftBased: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LastUpdated'
      */
     readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ConsensusRule extends $ObjectTypeDefinition {
     strictProps: ConsensusRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsensusRule';
-    description: 'A documented consensus mechanism or rule adopted by a chain network, including finality guarantees and validator requirements.';
+    description: 'A governance rule defining how consensus is achieved on a chain network, including finality guarantees and validator requirements.';
     displayName: 'Consensus Rule';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ConsensusRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governingNetwork: $ObjectMetadata.Link<ChainNetwork, false>;
@@ -158,6 +179,12 @@ export interface ConsensusRule extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,27 @@ export interface ConsensusRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinal'
+       *   display name: 'IsBftBased'
        */
-      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBftBased: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LastUpdated'
        */
       lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

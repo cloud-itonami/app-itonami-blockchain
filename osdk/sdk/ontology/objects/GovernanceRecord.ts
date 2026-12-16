@@ -17,24 +17,38 @@ import type {
 
 export namespace GovernanceRecord {
   export type PropertyKeys =
+    | 'approverId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionStatus'
-    | 'effectiveDate'
+    | 'decisionTimestamp'
+    | 'decisionType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pdsRecordUri'
-    | 'proposalTitle'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'voteCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly governedNetworks: ChainNetwork.ObjectSet;
+    readonly governanceRecords: ChainNetwork.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApproverId'
+     */
+    readonly approverId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace GovernanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionStatus'
+     *   display name: 'DecisionTimestamp'
      */
-    readonly decisionStatus: $PropType['string'] | undefined;
+    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'DecisionType'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly decisionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +94,21 @@ export namespace GovernanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PdsRecordUri'
+     *   display name: 'IsApproved'
      */
-    readonly pdsRecordUri: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace GovernanceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoteCount'
-     */
-    readonly voteCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
     strictProps: GovernanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernanceRecord';
-    description: 'An AT Protocol PDS record capturing a governance decision, proposal, or amendment affecting the blockchain registry entries.';
+    description: 'An immutable governance decision record — approvals, deprecations, and audit entries — that governs changes to registry objects.';
     displayName: 'Governance Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedNetworks: $ObjectMetadata.Link<ChainNetwork, true>;
+      governanceRecords: $ObjectMetadata.Link<ChainNetwork, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApproverId'
+       */
+      approverId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionStatus'
+       *   display name: 'DecisionTimestamp'
        */
-      decisionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'DecisionType'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decisionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +229,21 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PdsRecordUri'
+       *   display name: 'IsApproved'
        */
-      pdsRecordUri: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoteCount'
-       */
-      voteCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.GovernanceRecord';
     status: 'ACTIVE';

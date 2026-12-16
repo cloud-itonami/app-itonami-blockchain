@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerChainNetwork {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chainId: {
       displayName: 'ChainId';
       multiplicity: false;
@@ -44,14 +50,8 @@ export namespace registerChainNetwork {
     genesisTimestamp: {
       displayName: 'GenesisTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
-    };
-    governanceModel: {
-      displayName: 'GovernanceModel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,16 +59,28 @@ export namespace registerChainNetwork {
       nullable: false;
       type: 'string';
     };
-    isMainnet: {
-      displayName: 'IsMainnet';
+    isTestnet: {
+      displayName: 'IsTestnet';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     networkName: {
       displayName: 'NetworkName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +98,11 @@ export namespace registerChainNetwork {
   };
 
   /**
-   * Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.
+   * Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chainId: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,15 +113,17 @@ export namespace registerChainNetwork {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly genesisTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly governanceModel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly genesisTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMainnet: ActionParam.PrimitiveType<'boolean'>;
+    readonly isTestnet?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly networkName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerChainNetwork {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.
+     * Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerChainNetwork.Params,
@@ -132,29 +148,31 @@ export namespace registerChainNetwork {
 }
 
 /**
- * Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.
+ * Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chainId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [genesisTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} [governanceModel]
+ * @param {ActionParam.PrimitiveType<"timestamp">} genesisTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMainnet
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTestnet]
  * @param {ActionParam.PrimitiveType<"string">} networkName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerChainNetwork extends ActionDefinition<registerChainNetwork.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerChainNetwork';
-    description: 'Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata.';
+    description: 'Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture.';
     displayName: 'Register Chain Network';
     modifiedEntities: {
       ChainNetwork: {

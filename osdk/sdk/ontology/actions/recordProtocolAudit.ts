@@ -17,6 +17,12 @@ export namespace recordProtocolAudit {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,16 +59,28 @@ export namespace recordProtocolAudit {
       nullable: true;
       type: 'boolean';
     };
-    lastAuditDate: {
-      displayName: 'LastAuditDate';
+    lastAuditTimestamp: {
+      displayName: 'LastAuditTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     protocolName: {
       displayName: 'ProtocolName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     totalValueLocked: {
@@ -86,10 +104,12 @@ export namespace recordProtocolAudit {
   };
 
   /**
-   * Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.
+   * Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.
    */
   export interface Params {
     readonly auditScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +123,13 @@ export namespace recordProtocolAudit {
 
     readonly isAudited?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastAuditDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastAuditTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly protocolName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalValueLocked: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +141,7 @@ export namespace recordProtocolAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.
+     * Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordProtocolAudit.Params,
@@ -132,21 +156,24 @@ export namespace recordProtocolAudit {
 }
 
 /**
- * Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.
+ * Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} auditScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isAudited]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuditDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuditTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} protocolName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalValueLocked
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace recordProtocolAudit {
 export interface recordProtocolAudit extends ActionDefinition<recordProtocolAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordProtocolAudit';
-    description: 'Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date.';
+    description: 'Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp.';
     displayName: 'Record Protocol Audit';
     modifiedEntities: {
       DeFiProtocol: {

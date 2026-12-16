@@ -6,94 +6,114 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-blockchain")
   (:iri-base "https://itonami.cloud/ns/blockchain-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :blockchain-registry/ChainNetwork
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/networkName :blockchain-registry/chainId :blockchain-registry/isMainnet :blockchain-registry/genesisTimestamp :blockchain-registry/governanceModel])
-    (:invariant "Each ChainNetwork must have a unique chainId and networkName combination; isMainnet must be explicitly set at registration time.")
-    (:meaning "Establishes the canonical identity and governance model of a blockchain network within the registry."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/networkName :blockchain-registry/chainId :blockchain-registry/genesisTimestamp :blockchain-registry/isTestnet])
+    (:invariant "A ChainNetwork must have a unique chainId and a genesisTimestamp that precedes all associated ConsensusRule lastUpdated timestamps.")
+    (:meaning "governed-artifact"))
 
   (class :blockchain-registry/ConsensusRule
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/ruleName :blockchain-registry/finalityDepth :blockchain-registry/isFinal :blockchain-registry/validatorCount :blockchain-registry/lastUpdated])
-    (:invariant "If isFinal is true, finalityDepth must be a positive integer greater than zero.")
-    (:meaning "Encodes the finality properties of a consensus rule, ensuring that finality depth and economic finality status are consistent."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/ruleName :blockchain-registry/finalityDepth :blockchain-registry/validatorCount :blockchain-registry/isBftBased :blockchain-registry/lastUpdated])
+    (:invariant "A ConsensusRule's finalityDepth must be a positive integer and validatorCount must be at least 1.")
+    (:meaning "governed-artifact"))
 
   (class :blockchain-registry/ContractStandard
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/standardId :blockchain-registry/specVersion :blockchain-registry/isDeprecated :blockchain-registry/proposalDate :blockchain-registry/implementationCount])
-    (:invariant "A deprecated standard (isDeprecated=true) must have a proposalDate earlier than the current timestamp.")
-    (:meaning "Manages the lifecycle state of a contract standard from proposal through active use to deprecation."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/standardId :blockchain-registry/maturityStatus :blockchain-registry/specificationUrl :blockchain-registry/isDeprecated :blockchain-registry/deprecationTimestamp])
+    (:invariant "A ContractStandard with isDeprecated=true must have a non-null deprecationTimestamp, and maturityStatus must be 'deprecated'.")
+    (:meaning "governed-artifact"))
 
   (class :blockchain-registry/DeFiProtocol
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/protocolName :blockchain-registry/totalValueLocked :blockchain-registry/auditScore :blockchain-registry/isAudited :blockchain-registry/lastAuditDate])
-    (:invariant "sourceChainId and targetChainId must differ; if isOperational is false, securityModel must still be recorded for forensic analysis.")
-    (:meaning "Tracks the operational status and security model of a cross-chain bridge connection between networks."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/protocolName :blockchain-registry/totalValueLocked :blockchain-registry/auditScore :blockchain-registry/isAudited :blockchain-registry/lastAuditTimestamp])
+    (:invariant "A DeFiProtocol with isAudited=true must have a non-null lastAuditTimestamp and auditScore greater than 0.")
+    (:meaning "governed-artifact"))
 
   (class :blockchain-registry/BridgeConnection
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/bridgeName :blockchain-registry/sourceChainId :blockchain-registry/targetChainId :blockchain-registry/isOperational :blockchain-registry/securityModel])
-    (:invariant "decisionStatus must be one of the defined enum values; effectiveDate must be null or a timestamp at or after the record creation time.")
-    (:meaning "Establishes the authority and temporal validity of a governance decision recorded as an AT Protocol PDS artifact."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/bridgeName :blockchain-registry/sourceChainId :blockchain-registry/targetChainId :blockchain-registry/trustModel :blockchain-registry/isActive])
+    (:invariant "A BridgeConnection must reference distinct sourceChainId and targetChainId values, and trustModel must be one of trustless, federated, or cu")
+    (:meaning "governed-artifact"))
 
   (class :blockchain-registry/GovernanceRecord
     (:extends [:kotoba/Resource])
-    (:implements [:blockchain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :blockchain-registry/entityId)
-    (:required [:blockchain-registry/entityId :blockchain-registry/proposalTitle :blockchain-registry/decisionStatus :blockchain-registry/voteCount :blockchain-registry/effectiveDate :blockchain-registry/pdsRecordUri])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An AT Protocol PDS record capturing a governance decision, proposal, or amendment affecting the blockchain registry entries."))
+    (:required [:blockchain-registry/entityId :blockchain-registry/decisionType :blockchain-registry/approverId :blockchain-registry/decisionTimestamp :blockchain-registry/isApproved])
+    (:invariant "A GovernanceRecord with isApproved=true must have a non-null approverId and decisionTimestamp, and executionMode must be set.")
+    (:meaning "governed-artifact"))
 
   (relation :blockchain-registry/networkConsensusRules
     (:from :blockchain-registry/ChainNetwork)
     (:to :blockchain-registry/ConsensusRule)
     (:foreign-key :blockchain-registry/entityId))
 
-  (relation :blockchain-registry/networkContractStandards
-    (:from :blockchain-registry/ChainNetwork)
+  (relation :blockchain-registry/protocolContractStandards
+    (:from :blockchain-registry/DeFiProtocol)
     (:to :blockchain-registry/ContractStandard)
     (:foreign-key :blockchain-registry/entityId))
 
-  (relation :blockchain-registry/protocolBridgeConnections
-    (:from :blockchain-registry/DeFiProtocol)
-    (:to :blockchain-registry/BridgeConnection)
+  (relation :blockchain-registry/bridgeSourceNetwork
+    (:from :blockchain-registry/BridgeConnection)
+    (:to :blockchain-registry/ChainNetwork)
     (:foreign-key :blockchain-registry/entityId))
 
-  (relation :blockchain-registry/governanceNetworkRecords
+  (relation :blockchain-registry/bridgeTargetNetwork
+    (:from :blockchain-registry/BridgeConnection)
+    (:to :blockchain-registry/ChainNetwork)
+    (:foreign-key :blockchain-registry/entityId))
+
+  (relation :blockchain-registry/governanceTargetObject
     (:from :blockchain-registry/GovernanceRecord)
     (:to :blockchain-registry/ChainNetwork)
     (:foreign-key :blockchain-registry/entityId))
 
-  (relation :blockchain-registry/bridgeTargetNetworks
-    (:from :blockchain-registry/BridgeConnection)
-    (:to :blockchain-registry/ChainNetwork)
-    (:foreign-key :blockchain-registry/entityId))
+  (cross-relation :blockchain-registry/blockchainRegistryToRepositoryAnchor
+    (:from :blockchain-registry/ChainNetwork)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :blockchain-registry/repositoryAnchorId))
+
+  (cross-relation :blockchain-registry/blockchainRegistryToCanonicalParent
+    (:from :blockchain-registry/ChainNetwork)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :blockchain-registry/canonicalTargetId))
 
   (action :blockchain-registry/register-chain-network
     (:target :blockchain-registry/ChainNetwork)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new blockchain network entry in the governance catalogue with its consensus and governance metadata."))
+    (:meaning "Registers a new blockchain network into the governance catalogue with its genesis timestamp, chain ID, and egress posture."))
 
   (action :blockchain-registry/update-consensus-rule
     (:target :blockchain-registry/ConsensusRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the finality depth, validator count, or finality status of an existing consensus rule record."))
+    (:meaning "Modifies the finality depth, validator count, or BFT classification of an existing consensus rule."))
 
   (action :blockchain-registry/deprecate-contract-standard
     (:target :blockchain-registry/ContractStandard)
@@ -105,12 +125,12 @@
     (:target :blockchain-registry/DeFiProtocol)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a new security audit result for a DeFi protocol, updating the audit score and last audit date."))
+    (:meaning "Logs a security audit result against a DeFi protocol, updating its audit score and last audit timestamp."))
 
   (action :blockchain-registry/approve-governance-record
     (:target :blockchain-registry/GovernanceRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Approves a pending governance record, setting its decision status and recording the effective date."))
+    (:meaning "Approves a pending governance decision, setting the approval flag and recording the approver identity."))
 
 )
